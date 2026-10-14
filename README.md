@@ -27,9 +27,11 @@ A simple platformer/puzzle game: the ball moves through physics (RigidBody), and
 
 1. Install Godot 4.6 or newer ([godotengine.org/download](https://godotengine.org/download)).
 2. Clone the repository:
+
 ```
    git clone https://github.com/AlexGP32/SphereBall.git
 ```
+
 3. Open Godot, click Import and select the project folder (the one containing `project.godot`).
 4. Press F5 to run the game.
 
