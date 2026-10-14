@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://lve13oe8iiyq"]
+
+[ext_resource type="PackedScene" uid="uid://cwsvw8y43uu61" path="res://Modele/Sarit.glb" id="1_x2icr"]
+[ext_resource type="Script" uid="uid://cvbqtgamismc4" path="res://Scripturi/area_3d.gd" id="2_tqp6q"]
+[ext_resource type="AudioStream" uid="uid://ktqoupvv2d7f" path="res://Sunete/Boing.wav" id="3_tqp6q"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tqp6q"]
+height = 0.001
+
+[node name="Sarit" unique_id=870355510 instance=ExtResource("1_x2icr")]
+
+[node name="BézierCircle" parent="." index="0" unique_id=724943493]
+transform = Transform3D(0.66471595, -0.008787681, -0.017336782, 0.017298108, -0.0030284151, 0.6647681, -0.008863566, -0.66493505, -0.0027985347, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=467696778]
+script = ExtResource("2_tqp6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1247647336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048672408, 0.0036133677, -0.10864332)
+shape = SubResource("CylinderShape3D_tqp6q")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Area3D" index="1" unique_id=64594766]
+stream = ExtResource("3_tqp6q")

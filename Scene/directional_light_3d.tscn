@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0ouw7v4xak5c"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" unique_id=1299447941]
+transform = Transform3D(0.8754952, 0.28803945, -0.3879966, 0.37516937, 0.10089, 0.9214495, 0.30455878, -0.95228904, -0.019734856, 0, 0, 0)
+light_energy = 0.5
+shadow_enabled = true
+shadow_transmittance_bias = 16.0
+shadow_opacity = 0.71
+shadow_blur = 0.087

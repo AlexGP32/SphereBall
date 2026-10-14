@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqyqf4cx2vt0t"]
+
+[ext_resource type="PackedScene" uid="uid://b2duknf0ikwsa" path="res://Modele/Ghost_enemy.glb" id="1_2fkgl"]
+[ext_resource type="Script" uid="uid://dc76qmchvss73" path="res://Scripturi/ghost_enemy.gd" id="1_x1jlk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2fkgl"]
+radius = 0.8
+height = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fkgl"]
+shading_mode = 0
+albedo_color = Color(0.66, 0.66, 0.66, 0.47058824)
+
+[node name="Ghost_enemy" type="Area3D" unique_id=1594864024]
+script = ExtResource("1_x1jlk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=752453443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013608068, -0.6715969, -0.01079458)
+shape = SubResource("CapsuleShape3D_2fkgl")
+
+[node name="Ghost_enemy" parent="." unique_id=1846295986 instance=ExtResource("1_2fkgl")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Roundcube_001" parent="Ghost_enemy" index="0" unique_id=370993438]
+surface_material_override/0 = SubResource("StandardMaterial3D_2fkgl")
+
+[editable path="Ghost_enemy"]

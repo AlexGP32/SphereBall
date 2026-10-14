@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dnqwfq3yxdef4"]
+
+[ext_resource type="Texture2D" uid="uid://13vkvdusdmt7" path="res://Imagini/ball.jpg" id="1_pdocr"]
+[ext_resource type="AudioStream" uid="uid://kxqc0y01p6rx" path="res://Sunete/Bila.wav" id="2_p6no6"]
+[ext_resource type="AudioStream" uid="uid://cbhme2j8dgupy" path="res://Sunete/land.wav" id="3_ylf37"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mf4mk"]
+
+[sub_resource type="GDScript" id="GDScript_mf4mk"]
+resource_name = "movement"
+script/source = "extends RigidBody3D
+
+@export var level_path: String = \"res://Scenes/Lvl1.tscn\"
+@export var rolling_force: float = 20.0
+@export var max_speed: float = 5.0
+@export var jump_force: float = 10.0
+@export var ray_length: float = 0.6
+@export var fly_speed: float = 20
+
+var camera_distance: float
+var camera_min_distance = 2.0
+var camera_max_distance = 6.0
+var camera_zoom_speed = 0.5
+var camera_target_rotation = 0.0
+var camera_pitch: float = 0.0
+var camera_min_pitch: float = -30.0
+var camera_max_pitch: float = 60.0
+
+var jump_requested: bool = false
+var fly_mode = false
+var gravity_scale_original: float
+
+@onready var camera_rig = $CameraRig
+@onready var sunet_rolling = $rolling
+@onready var sunet_landing = $landing
+
+var era_in_aer = false
+var timp_in_aer = 0.0
+
+func _ready():
+	for elice in get_tree().get_nodes_in_group(\"elice\"):
+		elice.player = self
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	camera_rig.set_as_top_level(true)
+	camera_rig.global_position = global_position
+	linear_damp = 2.0
+	camera_distance = camera_min_distance
+	camera_rig.get_node(\"Camera3D\").position.z = camera_distance
+	gravity_scale_original = gravity_scale
+	_generate_spikes()
+
+func _generate_spikes():
+	var directions = [
+		Vector3(0, 1, 0), Vector3(0, -1, 0),
+		Vector3(1, 0, 0), Vector3(-1, 0, 0),
+		Vector3(0, 0, 1), Vector3(0, 0, -1),
+		Vector3(1, 1, 0).normalized(), Vector3(-1, 1, 0).normalized(),
+		Vector3(1, -1, 0).normalized(), Vector3(-1, -1, 0).normalized(),
+		Vector3(0, 1, 1).normalized(), Vector3(0, 1, -1).normalized(),
+	]
+	var spike_length = 0.07
+	var spike_radius = 0.03
+	var sphere_radius = 0.5
+	var texture = load(\"res://Imagini/ball.jpg\")
+	var mat = StandardMaterial3D.new()
+	mat.albedo_texture = texture
+	for dir in directions:
+		var mesh_instance = MeshInstance3D.new()
+		var cylinder = CylinderMesh.new()
+		cylinder.top_radius = 0.0
+		cylinder.bottom_radius = spike_radius
+		cylinder.height = spike_length
+		mesh_instance.mesh = cylinder
+		mesh_instance.set_surface_override_material(0, mat)
+		mesh_instance.position = dir * (sphere_radius + spike_length / 2.0)
+		mesh_instance.quaternion = Quaternion(Vector3(0, 1, 0), dir)
+		add_child(mesh_instance)
+
+func _input(event):
+	if event.is_action_pressed(\"ui_cancel\"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if event.is_action_pressed(\"jump\"):
+		jump_requested = true
+	if event is InputEventMouseMotion:
+		camera_target_rotation -= event.relative.x * 0.3
+		camera_pitch -= event.relative.y * 0.2
+		camera_pitch = clamp(camera_pitch, camera_min_pitch, camera_max_pitch)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera_distance = max(camera_min_distance, camera_distance - camera_zoom_speed)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera_distance = min(camera_max_distance, camera_distance + camera_zoom_speed)
+		camera_rig.get_node(\"Camera3D\").position.z = camera_distance
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_R:
+			get_tree().reload_current_scene()
+		elif event.keycode == KEY_LEFT:
+			camera_target_rotation -= 90.0
+		elif event.keycode == KEY_RIGHT:
+			camera_target_rotation += 90.0
+		elif event.keycode == KEY_F:
+			fly_mode = !fly_mode
+			if fly_mode:
+				gravity_scale = 0.0
+				linear_velocity = Vector3.ZERO
+			else:
+				gravity_scale = gravity_scale_original
+
+func _update_camera(delta: float) -> void:
+	camera_rig.global_position = global_position
+	camera_rig.rotation.y = lerp_angle(camera_rig.rotation.y, deg_to_rad(camera_target_rotation), 10.0 * delta)
+	camera_rig.get_node(\"Camera3D\").rotation.x = lerp_angle(
+		camera_rig.get_node(\"Camera3D\").rotation.x,
+		deg_to_rad(camera_pitch),
+		10.0 * delta
+	)
+
+func _physics_process(delta):
+	if !is_inside_tree():
+		return
+
+	if fly_mode:
+		var fly_dir = Vector3.ZERO
+		if Input.is_action_pressed(\"forward\"):
+			fly_dir -= camera_rig.global_transform.basis.z
+		if Input.is_action_pressed(\"back\"):
+			fly_dir += camera_rig.global_transform.basis.z
+		if Input.is_action_pressed(\"left\"):
+			fly_dir -= camera_rig.global_transform.basis.x
+		if Input.is_action_pressed(\"right\"):
+			fly_dir += camera_rig.global_transform.basis.x
+		if Input.is_action_pressed(\"jump\"):
+			fly_dir += Vector3.UP
+		if fly_dir.length() > 0:
+			fly_dir = fly_dir.normalized()
+		linear_velocity = fly_dir * fly_speed
+		_update_camera(delta)
+		return
+
+	var space_state = get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(global_position, global_position + Vector3.DOWN * ray_length)
+	query.exclude = [self.get_rid()]
+	var result = space_state.intersect_ray(query)
+	var on_floor = not result.is_empty()
+	if not on_floor:
+		timp_in_aer += delta
+	if era_in_aer and on_floor:
+		if timp_in_aer >= 0.3:
+			sunet_landing.play()
+		timp_in_aer = 0.0
+	if on_floor and linear_velocity.length() > 0.5:
+		if not sunet_rolling.playing:
+			sunet_rolling.play()
+	elif linear_velocity.length() < 0.3:
+		sunet_rolling.stop()
+	era_in_aer = not on_floor
+	if global_position.y < -30.0:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		get_tree().change_scene_to_file(\"res://Scenes/game_over.tscn\")
+		return
+	var vel = Vector3(linear_velocity.x, 0, linear_velocity.z)
+	var forward = -camera_rig.global_transform.basis.z
+	var right = camera_rig.global_transform.basis.x
+	forward.y = 0
+	right.y = 0
+	forward = forward.normalized()
+	right = right.normalized()
+	if vel.length() < max_speed:
+		if Input.is_action_pressed(\"forward\"):
+			apply_central_force(forward * rolling_force)
+		elif Input.is_action_pressed(\"back\"):
+			apply_central_force(-forward * rolling_force)
+		if Input.is_action_pressed(\"left\"):
+			apply_central_force(-right * rolling_force)
+		elif Input.is_action_pressed(\"right\"):
+			apply_central_force(right * rolling_force)
+	if jump_requested:
+		if on_floor:
+			sunet_rolling.stop()
+			apply_central_impulse(Vector3(0, jump_force, 0))
+		jump_requested = false
+	_update_camera(delta)
+
+func _on_body_entered(_body):
+	pass
+	
+func _on_body_exited(_body):
+	pass
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
+albedo_texture = ExtResource("1_pdocr")
+metallic_specular = 0.0
+roughness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_8uh7m"]
+material = SubResource("StandardMaterial3D_8uh7m")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6uqi0"]
+
+[node name="Sfera" type="RigidBody3D" unique_id=912084282]
+transform = Transform3D(0.9999938, 0, 0.003525558, 0, 1, 0, -0.003525558, 0, 0.9999938, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_mf4mk")
+gravity_scale = 2.56
+script = SubResource("GDScript_mf4mk")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1753572258]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0.05468589, 0.09957343, 3.979723)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=594077081]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.2823811, 0, -0.25881904, 1.0538605, 0, 1, 5)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=419155438]
+mesh = SubResource("SphereMesh_8uh7m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1716743515]
+shape = SubResource("SphereShape3D_6uqi0")
+
+[node name="rolling" type="AudioStreamPlayer3D" parent="." unique_id=136386270]
+stream = ExtResource("2_p6no6")
+volume_db = -30.0
+
+[node name="landing" type="AudioStreamPlayer3D" parent="." unique_id=1914268389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.063427, 0, 0)
+stream = ExtResource("3_ylf37")
+volume_db = -35.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,10 @@
+[gd_resource type="Sky" format=3 uid="uid://wjia57htjkf8"]
+
+[ext_resource type="Texture2D" uid="uid://vc2jkk85m1y2" path="res://Imagini/kloppenheim_07_puresky_4k.exr" id="1_v1mq3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="acg_wu8mzyq2"]
+panorama = ExtResource("1_v1mq3")
+energy_multiplier = 0.5
+
+[resource]
+sky_material = SubResource("acg_wu8mzyq2")

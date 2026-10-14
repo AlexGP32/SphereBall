@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://h8lvmfvy3vt"]
+
+[ext_resource type="PackedScene" uid="uid://mjibf5clp54b" path="res://Modele/Buton Rosu.glb" id="1_v34ps"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v34ps"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rrlik"]
+height = 0.415
+radius = 0.995
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v34ps"]
+height = 0.905
+radius = 0.73
+
+[node name="Buton Rosu" unique_id=1063488725 instance=ExtResource("1_v34ps")]
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=21084572]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1579518426]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, 0, 0, 0)
+shape = SubResource("SphereShape3D_v34ps")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Area3D" index="1" unique_id=531541193]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=1847094792]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=373974818]
+shape = SubResource("CylinderShape3D_rrlik")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="1" unique_id=991691049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050233394, 0)
+shape = SubResource("CylinderShape3D_v34ps")

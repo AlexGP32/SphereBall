@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://fucx2r0uljvu"]
+
+[ext_resource type="Script" uid="uid://bsnkl4ymgu88f" path="res://Scripturi/end_zone.gd" id="1_n8pxc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0m0f1"]
+size = Vector3(2.51, 0.01, 2.275)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rne62"]
+albedo_color = Color(0.6005522, 0.99999994, 0.3468828, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_77dp3"]
+size = Vector3(2.51, 0.01, 2.275)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b0q6j"]
+size = Vector3(2.51, 0.1, 2.275)
+
+[node name="EndZone" type="Area3D" unique_id=190032104]
+script = ExtResource("1_n8pxc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1819276216]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1337731631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71684265, 6.795561, 2.1346817)
+mesh = SubResource("BoxMesh_0m0f1")
+surface_material_override/0 = SubResource("StandardMaterial3D_rne62")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2017997565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7172928, 6.787494, 2.1306944)
+shape = SubResource("BoxShape3D_77dp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1995695682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7047119, 6.9828515, 2.1753302)
+shape = SubResource("BoxShape3D_b0q6j")

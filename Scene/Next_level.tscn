@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dgx3vjdo4ykij"]
+
+[ext_resource type="Script" uid="uid://gg6pf01i0yq0" path="res://Scripturi/next_level.gd" id="1_fl2v5"]
+[ext_resource type="Texture2D" uid="uid://dupg6ni4ubr3x" path="res://Imagini/main_menu.png" id="2_hplsg"]
+
+[node name="UrmatorulNivel" type="Control" unique_id=1261909828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fl2v5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1228146901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hplsg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=681907251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.0
+offset_top = -444.0
+offset_right = 347.0
+offset_bottom = 381.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 719
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1510948121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Felicitari ! Ai terminat nivelul cu succes !"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=998971949]
+layout_mode = 2
+theme_override_constants/separation = 134
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=201882657]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Urmatorul nivel"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1053989156]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Iesi"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_UrmatorulNivel_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button2" to="." method="_on_iesi_pressed"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dovqo3y00g77g"]
+
+[ext_resource type="Material" uid="uid://pgsmveif0hgd" path="res://Imagini/Metal036_2K-JPG.tres" id="1_pgld2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_37kl0"]
+material = ExtResource("1_pgld2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mf4mk"]
+size = Vector3(20.19, 0.5, 20)
+
+[node name="Podea(lvl1)" type="StaticBody3D" unique_id=267685689]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=644069302]
+transform = Transform3D(20.01008, 0, 0, 0, 0.500252, 0, 0, 0, 20.01008, -0.010683775, 0, 0.0065505505)
+mesh = SubResource("BoxMesh_37kl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734944653]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("BoxShape3D_mf4mk")

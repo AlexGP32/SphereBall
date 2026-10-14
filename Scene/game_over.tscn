@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://brbvpa7ujctap"]
+
+[ext_resource type="Script" uid="uid://6iun2j317ldy" path="res://Scripturi/game_over.gd" id="1_lwxdm"]
+[ext_resource type="Texture2D" uid="uid://c3nj1176w02p6" path="res://Imagini/game_over.png" id="2_mjsgh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xapjj"]
+font_size = 50
+
+[node name="game_over" type="Control" unique_id=355092497]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lwxdm")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1713574813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mjsgh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=934554401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -92.0
+offset_right = 133.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 67
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2084999406]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Ai pierdut !"
+label_settings = SubResource("LabelSettings_xapjj")
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=2044817005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Restart"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

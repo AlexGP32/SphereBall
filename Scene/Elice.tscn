@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://qjlis1jtr3j3"]
+
+[ext_resource type="PackedScene" uid="uid://8hcqgksdc8jo" path="res://Modele/Elice.glb" id="1_asq57"]
+[ext_resource type="Script" uid="uid://so3crf5tqsnl" path="res://Scripturi/Vant.gd" id="2_hm6u7"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_asq57"]
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_min = 0.049999997
+
+[sub_resource type="QuadMesh" id="QuadMesh_hm6u7"]
+
+[node name="Elice" unique_id=1645957206 instance=ExtResource("1_asq57")]
+script = ExtResource("2_hm6u7")
+
+[node name="Plane_002" parent="." index="0" unique_id=2110540785]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.15762101, 0, 3.8524907)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="1" unique_id=102558170]
+process_material = SubResource("ParticleProcessMaterial_asq57")
+draw_pass_1 = SubResource("QuadMesh_hm6u7")

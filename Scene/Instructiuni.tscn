@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bwtlf51b1anr1"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=701595476]
+
+[node name="Label" type="Label" parent="." unique_id=659829202]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 248.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 30
+text = "Miscare - WASD
+rotire camera 90 grade -sageti
+sarit - space
+restart - R
+zoom in/out - PLUS/MINUS
+DEBUG -  Zboara: F
+DEBUG - Inchide joc: backspace"
